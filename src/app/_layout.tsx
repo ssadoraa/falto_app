@@ -1,4 +1,6 @@
-import { Stack } from 'expo-router';
+import { useState } from 'react';
+import { View } from 'react-native';
+import { SplashScreen, Stack } from 'expo-router';
 import { useFonts } from 'expo-font';
 
 import {
@@ -8,7 +10,13 @@ import {
 	CourierPrime_700Bold_Italic,
 } from '@expo-google-fonts/courier-prime';
 
+import { AnimatedSplash } from '@/features/splash';
+
+SplashScreen.preventAutoHideAsync();
+
 export default function RootLayout() {
+	const [splashDone, setSplashDone] = useState(false);
+
 	const [fontsLoaded] = useFonts({
 		CourierPrime_400Regular,
 		CourierPrime_700Bold,
@@ -21,10 +29,9 @@ export default function RootLayout() {
 	}
 
 	return (
-		<Stack
-			screenOptions={{
-				headerShown: false,
-			}}
-		/>
+		<View style={{ flex: 1 }} onLayout={() => SplashScreen.hideAsync()}>
+			<Stack screenOptions={{ headerShown: false }} />
+			{!splashDone && <AnimatedSplash onFinish={() => setSplashDone(true)} />}
+		</View>
 	);
 }
