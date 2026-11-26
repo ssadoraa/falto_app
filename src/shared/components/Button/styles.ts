@@ -1,0 +1,43 @@
+import { StyleSheet } from 'react-native';
+import { colors, typography } from '@/theme';
+
+export const styles = StyleSheet.create({
+	button: {
+		height: 52,
+		borderRadius: 10,
+		justifyContent: 'center',
+		alignItems: 'center',
+		paddingHorizontal: 20,
+	},
+
+	primary: {
+		backgroundColor: colors.primary,
+	},
+
+	secondary: {
+		backgroundColor: colors.primaryLight,
+		borderWidth: 1,
+		borderColor: colors.border,
+	},
+
+	text: {
+		fontFamily: typography.fontFamily.bold,
+		fontSize: typography.fontSize.md,
+	},
+
+	primaryText: {
+		color: colors.white,
+	},
+
+	secondaryText: {
+		color: colors.primary,
+	},
+
+	disabled: {
+		opacity: 0.5,
+	},
+
+	pressed: {
+		opacity: 0.8,
+	},
+});
