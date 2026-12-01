@@ -1,4 +1,4 @@
-import { supabase } from "@/services/supabase/supabase";
+import { supabase } from "@/services/supabase";
 import type { LoginCredentials, RegisterCredentials } from "../types/authTypes";
 
 export async function signUp(credentials: RegisterCredentials) {

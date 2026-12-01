@@ -2,7 +2,7 @@ import { createContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import type { AuthContextData } from "../features/auth/types/authTypes";
 import type { Session, User } from "@supabase/supabase-js";
-import { supabase } from "@/services/supabase/supabase";
+import { supabase } from "@/services/supabase";
 import { signOut } from "@/features/auth/services/authService";
 
 type AuthProviderProps = {
