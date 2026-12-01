@@ -11,11 +11,13 @@ import {
 } from '@expo-google-fonts/courier-prime';
 
 import { AnimatedSplash } from '@/features/splash';
+import { AuthProvider } from '@/providers/AuthProvider';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-	const [splashDone, setSplashDone] = useState(false);
+	
+    const [splashDone, setSplashDone] = useState(false);
 
 	const [fontsLoaded] = useFonts({
 		CourierPrime_400Regular,
@@ -30,7 +32,9 @@ export default function RootLayout() {
 
 	return (
 		<View style={{ flex: 1 }} onLayout={() => SplashScreen.hideAsync()}>
-			<Stack screenOptions={{ headerShown: false }} />
+            <AuthProvider>
+			    <Stack screenOptions={{ headerShown: false }} />
+            </AuthProvider>
 			{!splashDone && <AnimatedSplash onFinish={() => setSplashDone(true)} />}
 		</View>
 	);
