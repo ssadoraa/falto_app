@@ -1,9 +1,11 @@
 export const typography = {
 	fontFamily: {
-		regular: 'CourierPrime_400Regular',
-		bold: 'CourierPrime_700Bold',
-		italic: 'CourierPrime_400Regular_Italic',
-		boldItalic: 'CourierPrime_700Bold_Italic',
+		regular: 'Inter_400Regular',
+		medium: 'Inter_500Medium',
+		semiBold: 'Inter_600SemiBold',
+		bold: 'Inter_700Bold',
+		italic: 'Inter_400Regular_Italic',
+		boldItalic: 'Inter_700Bold_Italic',
 	},
 
 	fontSize: {

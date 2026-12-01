@@ -17,8 +17,8 @@ export const styles = StyleSheet.create({
 
 	subtitle: {
 		fontFamily: typography.fontFamily.bold,
-		fontSize: typography.fontSize.lg,
-		lineHeight: typography.lineHeight.lg,
+		fontSize: typography.fontSize.md,
+		lineHeight: typography.lineHeight.md,
 	},
 
 	body: {

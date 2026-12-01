@@ -1,28 +1,10 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { RegisterForm } from "@/features/auth/components/RegisterForm";
+import { View } from "react-native";
 
-export default function Register() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Register</Text>
-    </View>
-  );
+export default function RegisterScreen() {
+	return (
+		<View>
+			<RegisterForm />
+		</View>
+	)
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#F6F5F0',
-    gap: 8,
-  },
-  title: {
-    fontSize: 32,
-    fontWeight: '700',
-    color: '#1B1F1D',
-  },
-  subtitle: {
-    fontSize: 16,
-    color: '#565D59',
-  },
-});

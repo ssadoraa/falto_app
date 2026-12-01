@@ -1,14 +1,14 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { View } from 'react-native';
 import { SplashScreen, Stack } from 'expo-router';
 import { useFonts } from 'expo-font';
 
 import {
-	CourierPrime_400Regular,
-	CourierPrime_700Bold,
-	CourierPrime_400Regular_Italic,
-	CourierPrime_700Bold_Italic,
-} from '@expo-google-fonts/courier-prime';
+	Inter_400Regular,
+	Inter_500Medium,
+	Inter_600SemiBold,
+	Inter_700Bold,
+} from '@expo-google-fonts/inter';
 
 import { AnimatedSplash } from '@/features/splash';
 import { AuthProvider } from '@/providers/AuthProvider';
@@ -16,26 +16,29 @@ import { AuthProvider } from '@/providers/AuthProvider';
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-	
-    const [splashDone, setSplashDone] = useState(false);
+	const [splashDone, setSplashDone] = useState(false);
 
 	const [fontsLoaded] = useFonts({
-		CourierPrime_400Regular,
-		CourierPrime_700Bold,
-		CourierPrime_400Regular_Italic,
-		CourierPrime_700Bold_Italic,
+		Inter_400Regular,
+		Inter_500Medium,
+		Inter_600SemiBold,
+		Inter_700Bold,
 	});
 
-	if (!fontsLoaded) {
+	useEffect(() => {
+		if (fontsLoaded)
+			SplashScreen.hideAsync();
+	}, [fontsLoaded]);
+
+	if (!fontsLoaded)
 		return null;
-	}
 
 	return (
-		<View style={{ flex: 1 }} onLayout={() => SplashScreen.hideAsync()}>
-            <AuthProvider>
-			    <Stack screenOptions={{ headerShown: false }} />
-            </AuthProvider>
-			{!splashDone && <AnimatedSplash onFinish={() => setSplashDone(true)} />}
-		</View>
+		<AuthProvider>
+			<View style={{ flex: 1 }}>
+				<Stack screenOptions={{ headerShown: false }}/>
+				{!splashDone && (<AnimatedSplash onFinish={() => setSplashDone(true)}/>)}
+			</View>
+		</AuthProvider>
 	);
 }

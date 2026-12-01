@@ -1,15 +1,10 @@
-import { Session, User } from "@supabase/supabase-js";
+import type { Session, User } from "@supabase/supabase-js";
+import type { RegisterFormData } from "@/features/auth/schemas/registerSchema";
+import type { LoginFormData } from "@/features/auth/schemas/loginSchema";
 
-export type LoginCredentials = {
-	email: string;
-	password: string;
-}
+export type LoginCredentials = LoginFormData;
 
-export type RegisterCredentials = {
-	email: string;
-	password: string;
-	full_name: string;
-}
+export type RegisterCredentials = Omit<RegisterFormData, "confirmPassword">;
 
 export type AuthContextData = {
 	user: User | null;
