@@ -1,21 +1,19 @@
 import { loginSchema } from "@/features/auth/schemas/loginSchema";
+import { loginFixture } from "../fixtures/authFixtures";
 
 describe("loginSchema", () => {
-	it("deve aceitar dados válidos", () => {
-		const validData = {
-			email: "emailteste@mail.com",
-			password: "senhatest12"
-		}
 
-		const result = loginSchema.safeParse(validData);
+	const mockData = loginFixture();
+
+	it("deve aceitar dados válidos", () => {
+		const result = loginSchema.safeParse(mockData);
 		expect(result.success).toBe(true);
 	});
 	
 	it("deve rejeitar e-mail inválido", () => {
-		const invalidData = {
-			email: "emailteste",
-			password: "senhatest12"
-		}
+		const invalidData = loginFixture({
+			email: "emailteste"
+		});
 
 		const result = loginSchema.safeParse(invalidData);
 		expect(result.success).toBe(false);
@@ -25,10 +23,9 @@ describe("loginSchema", () => {
 	});
 	
 	it("deve rejeitar email vazio", () => {
-		const invalidData = {
-			email: "",
-			password: "senhatest12"
-		}
+		const invalidData = loginFixture({
+			email: ""
+		});
 
 		const result = loginSchema.safeParse(invalidData);
 		expect(result.success).toBe(false);
@@ -38,10 +35,9 @@ describe("loginSchema", () => {
 	});
 
 	it("deve rejeitar senha vazia", () => {
-		const invalidData = {
-			email: "emailteste@mail.com",
-			password: "",
-		}
+		const invalidData = loginFixture({
+			password: ""
+		});
 
 		const result = loginSchema.safeParse(invalidData);
 		expect(result.success).toBe(false);
