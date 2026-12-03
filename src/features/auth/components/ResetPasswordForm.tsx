@@ -41,7 +41,7 @@ export function ResetPasswordForm({ onSuccess }: ResetPasswordProps) {
 				name="password"
 				render={({ field: { onChange, onBlur, value}, fieldState: { error }}) => (
 					<Input
-						label="Senha"
+						label="Nova Senha"
 						placeholder="**********"
 						secureTextEntry
 						autoCapitalize="none"

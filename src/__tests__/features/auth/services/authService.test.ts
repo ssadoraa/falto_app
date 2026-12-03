@@ -1,7 +1,7 @@
 import { supabase } from "@/services/supabase";
 import { signUp, signIn, signOut } from "@/features/auth/services/authService";
 import { AuthError } from "@supabase/supabase-js";
-import { loginFixture, registerFixture, sessionFixture, userFixture } from "../fixtures/authFixtures";
+import { loginFixture, registerFixture, sessionFixture, userFixture } from "../../../fixtures/authFixtures";
 
 jest.mock("@/services/supabase", () => ({
 	supabase: {

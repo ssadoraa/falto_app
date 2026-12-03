@@ -1,7 +1,7 @@
 import { updatePassword } from "@/features/auth/services/passwordUpdateService";
 import { supabase } from "@/services/supabase";
 import { AuthError } from "@supabase/supabase-js";
-import { userFixture } from "../fixtures/authFixtures";
+import { userFixture } from "../../../fixtures/authFixtures";
 
 jest.mock("@/services/supabase", () => ({
 	supabase: {

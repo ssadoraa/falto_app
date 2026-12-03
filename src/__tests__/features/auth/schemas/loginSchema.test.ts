@@ -1,5 +1,5 @@
 import { loginSchema } from "@/features/auth/schemas/loginSchema";
-import { loginFixture } from "../fixtures/authFixtures";
+import { loginFixture } from "../../../fixtures/authFixtures";
 
 describe("loginSchema", () => {
 

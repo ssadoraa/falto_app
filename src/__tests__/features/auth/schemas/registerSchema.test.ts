@@ -1,5 +1,5 @@
 import { registerSchema } from "@/features/auth/schemas/registerSchema";
-import { registerFixture } from "../fixtures/authFixtures";
+import { registerFixture } from "../../../fixtures/authFixtures";
 
 describe("registerSchema", () => {
 	

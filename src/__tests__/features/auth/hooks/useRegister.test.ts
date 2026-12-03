@@ -1,7 +1,7 @@
 import { useRegister } from '@/features/auth/hooks/useRegister';
 import { signUp } from '@/features/auth/services/authService';
 import { act, renderHook } from '@testing-library/react-native';
-import { registerFixture } from '../fixtures/authFixtures';
+import { registerFixture } from '../../../fixtures/authFixtures';
 
 jest.mock('@/features/auth/services/authService', () => ({
     signUp: jest.fn(),

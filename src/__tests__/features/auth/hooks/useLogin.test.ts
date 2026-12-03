@@ -1,7 +1,7 @@
 import { useLogin } from '@/features/auth/hooks/useLogin';
 import { signIn } from '@/features/auth/services/authService';
 import { act, renderHook } from '@testing-library/react-native';
-import { loginFixture } from '../fixtures/authFixtures';
+import { loginFixture } from '../../../fixtures/authFixtures';
 
 jest.mock('@/features/auth/services/authService', () => ({
 	signIn: jest.fn(),
