@@ -9,7 +9,7 @@ export function spaceFixture(overrides: Partial<Space> = {}): Space {
 	};
 }
 
-export function spaceMembersFixture(overrides: Partial<SpaceMember> = {}): SpaceMember {
+function spaceMembersFixture(overrides: Partial<SpaceMember> = {}): SpaceMember {
 	return {
 		space_id: spaceFixture().id,
 		user_id: "idUserTeste1234",
