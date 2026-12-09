@@ -1,25 +1,24 @@
 import { useState } from "react";
-import type { CreateSpaceDTO } from "../types/spacesType";
+import type { CreateSpaceDTO, Space } from "../types/spacesType";
 import { createSpace } from "../services/spacesService";
 
 export function useCreateSpace() {
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
-	async function create(data: CreateSpaceDTO): Promise<boolean> {
+	async function create(data: CreateSpaceDTO): Promise<Space | null> {
 		setIsLoading(true);
 		setError(null);
 
 		try { 
-			await createSpace(data);
-			return true;
+			return await createSpace(data);
 		} catch (err) {
 			setError(
 				err instanceof Error
 				? err.message
 				: "Não foi possível criar o espaço."
 			);
-			return false;
+			return null;
 		} finally {
 			setIsLoading(false);
 		}

@@ -1,9 +1,9 @@
-import { useSpaces } from "@/features/spaces/hooks/useSpaces";
+import { useListSpaces } from "@/features/spaces/hooks/useListSpaces";
 import { Redirect } from "expo-router";
 import { useEffect } from "react";
 
 export default function Index() {
-	const { spaces, list, isLoading, error } = useSpaces();
+	const { spaces, list, isLoading, error } = useListSpaces();
 
 	useEffect(() => {
 		list();

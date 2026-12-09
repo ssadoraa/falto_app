@@ -7,8 +7,10 @@ import { AppText } from "@/shared/components/AppText";
 import { colors } from "@/theme";
 import { Input } from "@/shared/components/Input";
 import { Button } from "@/shared/components/Button";
+import { useRouter } from "expo-router";
 
 export function SpaceForm() {
+	const router = useRouter()
 	
 	const { control, handleSubmit, reset } = useForm<SpaceFormData>({
 		resolver: zodResolver(spaceSchema),
@@ -21,10 +23,17 @@ export function SpaceForm() {
 	const { create: createSpace, isLoading, error } = useCreateSpace();
 
 	const onSubmit = async (data: SpaceFormData) => {
-		const result = await createSpace(data);
-		if (result)
+		const space = await createSpace(data);
+
+		if (space) {
 			reset();
-	} 
+
+			router.push({
+				pathname: "/spaces/[spaceId]",
+				params: { spaceId: space.id },
+			});
+		}
+	};
 
 	const handleCreate = () => {
 		handleSubmit(onSubmit)();

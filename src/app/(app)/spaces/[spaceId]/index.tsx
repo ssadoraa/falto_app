@@ -1,11 +1,11 @@
-import { useSpaces } from "@/features/spaces/hooks/useSpaces";
+import { useListSpaces } from "@/features/spaces/hooks/useListSpaces";
 import { AppText } from "@/shared/components/AppText";
 import { useLocalSearchParams } from "expo-router";
 import { useEffect } from "react";
 
 export default function SpaceHome() {
 	const { spaceId } = useLocalSearchParams<{ spaceId: string; }>();
-	const { spaces, list, isLoading, error } = useSpaces();
+	const { spaces, list, isLoading, error } = useListSpaces();
 
 	useEffect (() => {
 		list()

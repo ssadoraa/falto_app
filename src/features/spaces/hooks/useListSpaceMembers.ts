@@ -3,7 +3,7 @@ import type { SpaceMember } from "../types/spacesType";
 import { listSpaceMembers } from "../services/spacesService";
 
 
-export function useSpaceMembers() {
+export function useListSpaceMembers() {
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const [spaceMembers, setSpaceMembers] = useState<SpaceMember[]>([]);

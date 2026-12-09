@@ -37,7 +37,7 @@ export default function RootLayout() {
 		<AuthProvider>
 			<View style={{ flex: 1 }}>
 				<Stack screenOptions={{ headerShown: false }}/>
-				{!splashDone && (<AnimatedSplash onFinish={() => setSplashDone(true)}/>)}
+				{/*{!splashDone && (<AnimatedSplash onFinish={() => setSplashDone(true)}/>)}*/}
 			</View>
 		</AuthProvider>
 	);

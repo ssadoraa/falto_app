@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { Space } from "../types/spacesType";
 import { listSpaces } from "../services/spacesService";
 
-export function useSpaces() {
+export function useListSpaces() {
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const [spaces, setSpaces] = useState<Space[]>([]);
