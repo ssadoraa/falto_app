@@ -4,9 +4,16 @@ import { SpaceForm } from "@/features/spaces/components/SpaceForm";
 import { spaceFixture } from "@/__tests__/fixtures/spacesFixture";
 
 const mockCreateSpace = jest.fn();
+const mockPush = jest.fn();
 
 jest.mock('@/features/spaces/hooks/useCreateSpace', () => ({
 	useCreateSpace: jest.fn()
+}));
+
+jest.mock('expo-router', () => ({
+	useRouter: () => ({
+		push: mockPush,
+	}),
 }));
 
 beforeEach(() => {
@@ -38,8 +45,27 @@ describe('SpaceForm', () => {
 		expect(mockCreateSpace).not.toHaveBeenCalled();
 	});
 
-	it('deve criar o espaço com sucesso e limpar o campo', async () => {
-		mockCreateSpace.mockResolvedValue(true);
+	it('deve criar o espaço e retornar com sucesso e limpar o campo', async () => {
+		await render(<SpaceForm />);
+		
+		const mockData = spaceFixture();
+		mockCreateSpace.mockResolvedValue(mockData);
+
+		await fireEvent.changeText(screen.getByLabelText('Nome do Espaço'), mockData.name);
+		await fireEvent.press(screen.getByText('Criar espaço'));
+
+		expect(mockCreateSpace).toHaveBeenLastCalledWith({ name: mockData.name });
+		expect(mockPush).toHaveBeenCalledWith({
+			pathname: '/spaces/[spaceId]',
+			params: { spaceId: mockData.id },
+		});
+		await waitFor(() => {
+			expect(screen.getByLabelText('Nome do Espaço').props.value).toBe('');
+		});
+	});
+
+	it('não deve redirecionar nem limpar o campo quando a criação não retornar um espaço', async () => {
+		mockCreateSpace.mockResolvedValue(null);
 
 		await render(<SpaceForm />);
 
@@ -48,9 +74,12 @@ describe('SpaceForm', () => {
 		await fireEvent.changeText(screen.getByLabelText('Nome do Espaço'), mockData.name);
 		await fireEvent.press(screen.getByText('Criar espaço'));
 
-		expect(mockCreateSpace).toHaveBeenLastCalledWith({ name: mockData.name });
 		await waitFor(() => {
-			expect(screen.getByLabelText('Nome do Espaço').props.value).toBe('');
+			expect(mockCreateSpace).toHaveBeenCalledWith({
+				name: mockData.name,
+			});
+			expect(mockPush).not.toHaveBeenCalled();
+			expect(screen.getByLabelText('Nome do Espaço').props.value).toBe(mockData.name);
 		});
 	});
 

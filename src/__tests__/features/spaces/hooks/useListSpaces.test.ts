@@ -1,7 +1,7 @@
-import { useSpaces } from '@/features/spaces/hooks/useSpaces';
 import { listSpaces } from '@/features/spaces/services/spacesService';
 import { act, renderHook } from '@testing-library/react-native';
 import { spacesListFixture } from '../../../fixtures/spacesFixture';
+import { useListSpaces } from '@/features/spaces/hooks/useListSpaces';
 
 jest.mock('@/features/spaces/services/spacesService', () => ({
     listSpaces: jest.fn(),
@@ -11,12 +11,12 @@ beforeEach(() => {
     jest.clearAllMocks();
 });
 
-describe("useSpaces", () => {
+describe("useListSpaces", () => {
 
 	const mockData = spacesListFixture();
 
 	it("deve inicializar com sucesso", async () => {
-		const { result } = await renderHook(() => useSpaces());
+		const { result } = await renderHook(() => useListSpaces());
 
 		expect(result.current.isLoading).toEqual(false);
 		expect(result.current.error).toBeNull();
@@ -28,7 +28,7 @@ describe("useSpaces", () => {
 		(listSpaces as jest.Mock).mockResolvedValue(mockData);
 		
 		let success = false;
-		const { result } = await renderHook(() => useSpaces());
+		const { result } = await renderHook(() => useListSpaces());
 
 		await act(async () => {
 			success = await result.current.list()	
@@ -45,7 +45,7 @@ describe("useSpaces", () => {
 		(listSpaces as jest.Mock).mockRejectedValue(undefined);
 		
 		let success = false;
-		const { result } = await renderHook(() => useSpaces());
+		const { result } = await renderHook(() => useListSpaces());
 
 		await act(async () => {
 			success = await result.current.list()	
@@ -63,7 +63,7 @@ describe("useSpaces", () => {
 		);
 		
 		let success = false;
-		const { result } = await renderHook(() => useSpaces());
+		const { result } = await renderHook(() => useListSpaces());
 
 		await act(async () => {
 			success = await result.current.list()	
@@ -84,7 +84,7 @@ describe("useSpaces", () => {
 			})
 		);
 		
-		const { result } = await renderHook(() => useSpaces());
+		const { result } = await renderHook(() => useListSpaces());
 		let listPromise!: Promise<boolean>;
 
 		await act(async () => {

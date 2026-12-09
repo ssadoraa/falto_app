@@ -1,7 +1,7 @@
-import { useSpaceMembers } from '@/features/spaces/hooks/useSpaceMembers';
 import { listSpaceMembers } from '@/features/spaces/services/spacesService';
 import { act, renderHook } from '@testing-library/react-native';
 import { spaceMembersListFixture } from '../../../fixtures/spacesFixture';
+import { useListSpaceMembers } from '@/features/spaces/hooks/useListSpaceMembers';
 
 jest.mock('@/features/spaces/services/spacesService', () => ({
     listSpaceMembers: jest.fn(),
@@ -11,12 +11,12 @@ beforeEach(() => {
     jest.clearAllMocks();
 });
 
-describe("useSpaceMembers", () => {
+describe("useListSpaceMembers", () => {
 
 	const mockData = spaceMembersListFixture();
 
 	it("deve inicializar com sucesso", async () => {
-		const { result } = await renderHook(() => useSpaceMembers());
+		const { result } = await renderHook(() => useListSpaceMembers());
 
 		expect(result.current.isLoading).toEqual(false);
 		expect(result.current.error).toBeNull();
@@ -28,7 +28,7 @@ describe("useSpaceMembers", () => {
 		(listSpaceMembers as jest.Mock).mockResolvedValue(mockData);
 		
 		let success = false;
-		const { result } = await renderHook(() => useSpaceMembers());
+		const { result } = await renderHook(() => useListSpaceMembers());
 
 		await act(async () => {
 			success = await result.current.listMembers(mockData[0].space_id)	
@@ -46,7 +46,7 @@ describe("useSpaceMembers", () => {
 		(listSpaceMembers as jest.Mock).mockRejectedValue(undefined);
 		
 		let success = false;
-		const { result } = await renderHook(() => useSpaceMembers());
+		const { result } = await renderHook(() => useListSpaceMembers());
 
 		await act(async () => {
 			success = await result.current.listMembers(mockData[0].space_id)	
@@ -65,7 +65,7 @@ describe("useSpaceMembers", () => {
 		);
 		
 		let success = false;
-		const { result } = await renderHook(() => useSpaceMembers());
+		const { result } = await renderHook(() => useListSpaceMembers());
 
 		await act(async () => {
 			success = await result.current.listMembers(mockData[0].space_id)	
@@ -87,7 +87,7 @@ describe("useSpaceMembers", () => {
 			})
 		);
 		
-		const { result } = await renderHook(() => useSpaceMembers());
+		const { result } = await renderHook(() => useListSpaceMembers());
 		let listPromise!: Promise<boolean>;
 
 		await act(async () => {
