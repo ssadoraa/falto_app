@@ -1,40 +1,36 @@
 export const typography = {
 	fontFamily: {
-		regular: 'Inter_400Regular',
-		medium: 'Inter_500Medium',
-		semiBold: 'Inter_600SemiBold',
-		bold: 'Inter_700Bold',
-		italic: 'Inter_400Regular_Italic',
-		boldItalic: 'Inter_700Bold_Italic',
+		regular: 'PlusJakartaSans_400Regular',
+		medium: 'PlusJakartaSans_500Medium',
+		semiBold: 'PlusJakartaSans_600SemiBold',
+		bold: 'PlusJakartaSans_700Bold',
+		italic: 'PlusJakartaSans_400Regular_Italic',
+		boldItalic: 'PlusJakartaSans_700Bold_Italic',
 	},
 
 	fontSize: {
-		xs: 12,
-		sm: 14,
-		md: 16,
-		lg: 18,
+		xs: 11,
+		sm: 12,
+		md: 14,
+		lg: 16,
 		xl: 20,
 		xxl: 24,
 		xxxl: 30,
 	},
 
 	lineHeight: {
-		xs: 18,
-		sm: 21,
-		md: 24,
-		lg: 27,
-		xl: 30,
-		xxl: 34,
-		xxxl: 40,
+		xs: 14,
+		sm: 16,
+		md: 20,
+		lg: 24,
+		xl: 28,
+		xxl: 32,
+		xxxl: 38,
+	},
+
+	letterSpacing: {
+		tight: -0.4,
+		normal: 0,
+		wide: 0.8,
 	},
 } as const;
-
-/*
-Título principal	30	Bold
-Título de seção		24	Bold
-Subtítulo			20	Bold
-Texto padrão		16	Regular
-Texto secundário	14	Regular
-Legenda				12	Regular
-Botões				16	Bold
-*/

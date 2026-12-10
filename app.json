@@ -18,7 +18,8 @@
           "image": "./assets/splash_transparent.jpg",
           "imageWidth": 100
         }
-      ]
+      ],
+      "expo-asset"
     ],
     "ios": {
       "supportsTablet": true
