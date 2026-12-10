@@ -1,15 +1,16 @@
-import { ActivityIndicator, Pressable, PressableProps, Text } from "react-native";
+import { ActivityIndicator, Pressable, PressableProps } from "react-native";
 import { styles } from "./styles";
 import { colors } from "@/theme";
-
+import { AppText } from "../AppText";
 
 interface ButtonProps extends Omit<PressableProps, 'style'> {
 	title: string;
     variant?: 'primary' | 'secondary';
+	accessibilityLabel: string;
     loading?: boolean;
 }
 
-export function Button({ title, onPress, variant = 'primary', loading = false, disabled = false, ...rest }: ButtonProps) {
+export function Button({ title, onPress, variant = 'primary', accessibilityLabel, loading = false, disabled = false, ...rest }: ButtonProps) {
     const isDisabled = disabled || loading;
 
 	return (
@@ -17,6 +18,7 @@ export function Button({ title, onPress, variant = 'primary', loading = false, d
             onPress={onPress}
             disabled={isDisabled}
             accessibilityRole='button'
+			accessibilityLabel={accessibilityLabel ?? title}
             accessibilityState={{
                 disabled: isDisabled, 
                 busy: loading
@@ -40,16 +42,13 @@ export function Button({ title, onPress, variant = 'primary', loading = false, d
                     }
                 />
             ) : (
-                <Text
-                    style={[
-                      styles.text,
-                      variant === 'primary'
-                        ? styles.primaryText
-                        : styles.secondaryText  
-                    ]}
-                >
-                    {title}
-                </Text>
+                <AppText
+					variant="subtitle"
+					color={variant === 'primary' ? colors.white : colors.primary}
+					style={styles.text}
+				>
+					{title}
+				</AppText>
             )}
         </Pressable>
 	);

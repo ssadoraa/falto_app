@@ -3,7 +3,7 @@ import { colors, typography } from '@/theme';
 
 export const styles = StyleSheet.create({
 	button: {
-		height: 52,
+		height: 40,
 		borderRadius: 10,
 		justifyContent: 'center',
 		alignItems: 'center',

@@ -4,34 +4,27 @@ import { colors, typography } from '@/theme';
 export const styles = StyleSheet.create({
 	container: {
 		width: '100%',
-		gap: 6,
+		gap: 4,
 	},
 
 	label: {
-		fontFamily: typography.fontFamily.bold,
-		fontSize: typography.fontSize.sm,
-		color: colors.text,
+		fontFamily: typography.fontFamily.semiBold,
+		fontSize: typography.fontSize.sm
 	},
 
 	input: {
-		height: 52,
+		height: 38,
 		backgroundColor: colors.white,
 		borderWidth: 1,
 		borderColor: colors.border,
 		borderRadius: 10,
-		paddingHorizontal: 14,
+		paddingHorizontal: 10,
 		fontFamily: typography.fontFamily.regular,
-		fontSize: typography.fontSize.md,
+		fontSize: typography.fontSize.sm,
 		color: colors.text,
 	},
 
 	inputError: {
 		borderColor: colors.error,
-	},
-
-	errorText: {
-		fontFamily: typography.fontFamily.regular,
-		fontSize: typography.fontSize.xs,
-		color: colors.error,
 	},
 });

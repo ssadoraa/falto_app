@@ -1,7 +1,7 @@
-
-import { View, Text, TextInput, TextInputProps } from 'react-native';
+import { View, TextInput, TextInputProps } from 'react-native';
 import { colors } from '@/theme';
 import { styles } from './styles';
+import { AppText } from '../AppText';
 
 interface InputProps extends TextInputProps {
 	label: string;
@@ -11,9 +11,9 @@ interface InputProps extends TextInputProps {
 export function Input({ label, error, style, ...rest }: InputProps) {
 	return (
 		<View style={styles.container}>
-			<Text style={styles.label}>
+			<AppText variant='caption' style={styles.label}>
 				{label}
-			</Text>
+			</AppText>
 
 			<TextInput
 				style={[
@@ -27,9 +27,9 @@ export function Input({ label, error, style, ...rest }: InputProps) {
 			/>
 
 			{error ? (
-				<Text style={styles.errorText}>
+				<AppText variant='small' color={colors.error} style={styles.inputError}>
 					{error}
-				</Text>
+				</AppText>
 			) : null}
 		</View>
 	);
