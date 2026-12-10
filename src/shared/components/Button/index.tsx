@@ -5,7 +5,7 @@ import { AppText } from "../AppText";
 
 interface ButtonProps extends Omit<PressableProps, 'style'> {
 	title: string;
-    variant?: 'primary' | 'secondary';
+    variant?: 'primary' | 'secondary' | 'outline';
 	accessibilityLabel: string;
     loading?: boolean;
 }
@@ -24,13 +24,15 @@ export function Button({ title, onPress, variant = 'primary', accessibilityLabel
                 busy: loading
             }}
             style={({ pressed }) => [
-                styles.button,
-                variant === 'primary'
-                    ? styles.primary
-                    : styles.secondary,
-                isDisabled ? styles.disabled : null,
-                pressed && !isDisabled ? styles.pressed : null,
-            ]}
+				styles.button,
+				variant === 'primary'
+					? styles.primary
+					: variant === 'secondary'
+						? styles.secondary
+						: styles.outline,
+				isDisabled && styles.disabled,
+				pressed && !isDisabled && styles.pressed,
+			]}
             {...rest}
         >
             {loading ? (

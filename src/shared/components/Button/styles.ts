@@ -20,6 +20,12 @@ export const styles = StyleSheet.create({
 		borderColor: colors.border,
 	},
 
+	outline: {
+		backgroundColor: 'transparent',
+		borderWidth: 1,
+		borderColor: colors.primary,
+	},
+
 	text: {
 		fontFamily: typography.fontFamily.bold,
 		fontSize: typography.fontSize.md,
@@ -30,6 +36,10 @@ export const styles = StyleSheet.create({
 	},
 
 	secondaryText: {
+		color: colors.primary,
+	},
+
+	outlineText: {
 		color: colors.primary,
 	},
 
