@@ -4,10 +4,18 @@ import { useLogin } from "@/features/auth/hooks/useLogin";
 import { fireEvent, render, screen } from "@testing-library/react-native";
 
 const mockLogin = jest.fn();
+const mockPush = jest.fn();
 
 jest.mock('@/features/auth/hooks/useLogin', () => ({
 	useLogin: jest.fn()
 }));
+
+jest.mock('expo-router', () => ({
+	useRouter: () => ({
+		push: mockPush,
+	}),
+}));
+
 
 beforeEach(() => {
 	jest.clearAllMocks();
@@ -20,18 +28,20 @@ beforeEach(() => {
 
 
 describe('LoginForm', () => {
-	it('deve renderizar os campos vazios e o botão', async () => {
+	it('deve renderizar os campos vazios e os botões', async () => {
 		await render(<LoginForm />);
 
-		expect(screen.getByLabelText('Email').props.value).toBe('');
+		expect(screen.getByLabelText('E-mail').props.value).toBe('');
 		expect(screen.getByLabelText('Senha').props.value).toBe('');
 		expect(screen.getByText('Entrar')).toBeTruthy();
+		expect(screen.getByText('Esqueci a senha')).toBeTruthy();
+		expect(screen.getByText('Cadastre-se')).toBeTruthy();
 	});
 	
 	it('deve exibir erro quando o email for inválido', async () => {
 		await render(<LoginForm />);
 
-		await fireEvent.changeText(screen.getByLabelText('Email'), 'email-invalido');
+		await fireEvent.changeText(screen.getByLabelText('E-mail'), 'email-invalido');
 		await fireEvent.press(screen.getByText('Entrar'));
 
 		expect(await screen.findByText('E-mail inválido.')).toBeTruthy();
@@ -53,7 +63,7 @@ describe('LoginForm', () => {
 
 		const mockData = loginFixture();
 	
-		await fireEvent.changeText(screen.getByLabelText('Email'), mockData.email);
+		await fireEvent.changeText(screen.getByLabelText('E-mail'), mockData.email);
 		await fireEvent.changeText(screen.getByLabelText('Senha'), mockData.password);
 		await fireEvent.press(screen.getByText('Entrar'));
 	
@@ -61,6 +71,24 @@ describe('LoginForm', () => {
 			email: mockData.email,
 			password: mockData.password
 		});
+	});
+	
+	it('deve redirecionar para recuperação de senha ao clicar em "Esqueci a senha', async () => {
+		await render(<LoginForm />);
+
+		await fireEvent.press(screen.getByText('Esqueci a senha'));
+
+		expect(mockPush).toHaveBeenCalledTimes(1);
+		expect(mockPush).toHaveBeenCalledWith('/forgot-password');
+	});
+	
+	it('deve redirecionar para register ao clicar em "Cadastre-se', async () => {
+		await render(<LoginForm />);
+
+		await fireEvent.press(screen.getByText('Cadastre-se'));
+
+		expect(mockPush).toHaveBeenCalledTimes(1);
+		expect(mockPush).toHaveBeenCalledWith('/register');
 	});
 
 	it ('deve exibir mensagem quando ocorrer erro na autenticação', async () => {

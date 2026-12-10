@@ -4,10 +4,20 @@ import { useForgotPassword } from "@/features/auth/hooks/useForgotPassword";
 import { fireEvent, render, screen } from "@testing-library/react-native";
 
 const mockForgotPassword = jest.fn();
+const mockBack = jest.fn();
+const mockCanGoBack = jest.fn();
 
 jest.mock('@/features/auth/hooks/useForgotPassword', () => ({
 	useForgotPassword: jest.fn()
 }));
+
+jest.mock('expo-router', () => ({
+    useRouter: () => ({
+        canGoBack: mockCanGoBack,
+        back: mockBack,
+    }),
+}));
+
 
 beforeEach(() => {
 	jest.clearAllMocks();
@@ -18,19 +28,18 @@ beforeEach(() => {
 	});
 });
 
-
 describe('ForgotPasswordForm', () => {
 	it('deve renderizar o campo de email vazio e o botão', async () => {
 		await render(<ForgotPasswordForm />);
 
-		expect(screen.getByLabelText('Email').props.value).toBe('');
+		expect(screen.getByLabelText('E-mail').props.value).toBe('');
 		expect(screen.getByText('Enviar link')).toBeTruthy();
 	});
 	
 	it('deve exibir erro quando o email for inválido', async () => {
 		await render(<ForgotPasswordForm />);
 
-		await fireEvent.changeText(screen.getByLabelText('Email'), 'email-invalido');
+		await fireEvent.changeText(screen.getByLabelText('E-mail'), 'email-invalido');
 		await fireEvent.press(screen.getByText('Enviar link'));
 
 		expect(await screen.findByText('Informe um e-mail válido.')).toBeTruthy();
@@ -42,7 +51,7 @@ describe('ForgotPasswordForm', () => {
 
 		const mockData = loginFixture().email;
 	
-		await fireEvent.changeText(screen.getByLabelText('Email'), mockData);
+		await fireEvent.changeText(screen.getByLabelText('E-mail'), mockData);
 		await fireEvent.press(screen.getByText('Enviar link'));
 	
 		expect(mockForgotPassword).toHaveBeenLastCalledWith(mockData);
@@ -54,11 +63,33 @@ describe('ForgotPasswordForm', () => {
 
 		const mockData = loginFixture().email;
 
-		await fireEvent.changeText(screen.getByLabelText('Email'), mockData);
+		await fireEvent.changeText(screen.getByLabelText('E-mail'), mockData);
 		await fireEvent.press(screen.getByText('Enviar link'));
 
-		expect(await screen.findByText('Link de recuperação enviado! Verifique seu e-mail.')).toBeTruthy();
+		expect(await screen.findByText('Link de recuperação enviado!')).toBeTruthy();
+		expect(await screen.findByText('Verifique sua caixa de entrada e a pasta de spam para continuar.')).toBeTruthy();
 	})
+
+	it('deve voltar para a tela anterior ao clicar no ícone de seta', async () => {
+		mockCanGoBack.mockReturnValue(true);
+
+		await render(<ForgotPasswordForm />);
+
+		await fireEvent.press(screen.getByLabelText('Voltar'));
+
+		expect(mockCanGoBack).toHaveBeenCalled();
+		expect(mockBack).toHaveBeenCalledTimes(1);
+	});
+
+	it('não deve voltar quando não existir tela anterior', async () => {
+		mockCanGoBack.mockReturnValue(false);
+
+		await render(<ForgotPasswordForm />);
+
+		await fireEvent.press(screen.getByLabelText('Voltar'));
+
+		expect(mockBack).not.toHaveBeenCalled();
+	});
 
 	it ('deve exibir mensagem quando ocorrer erro no envio do link', async () => {
 		jest.mocked(useForgotPassword).mockReturnValue({
@@ -81,7 +112,7 @@ describe('ForgotPasswordForm', () => {
 		
 		await render(<ForgotPasswordForm />);
 		
-		expect(screen.getByRole('button')).toBeBusy();
-		expect(screen.getByRole('button')).toBeDisabled();
+		expect(screen.getByRole('button', { name: "Enviar link"})).toBeBusy();
+		expect(screen.getByRole('button', { name: "Enviar link"})).toBeDisabled();
 	});
 });

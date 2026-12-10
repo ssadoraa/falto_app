@@ -4,10 +4,18 @@ import { useRegister } from "@/features/auth/hooks/useRegister";
 import { fireEvent, render, screen } from "@testing-library/react-native";
 
 const mockRegister = jest.fn();
+const mockPush = jest.fn();
 
 jest.mock('@/features/auth/hooks/useRegister', () => ({
 	useRegister: jest.fn()
 }));
+
+jest.mock('expo-router', () => ({
+	useRouter: () => ({
+		push: mockPush,
+	}),
+}));
+
 
 beforeEach(() => {
 	jest.clearAllMocks();
@@ -24,9 +32,9 @@ describe('RegisterForm', () => {
 		await render(<RegisterForm />);
 
 		expect(screen.getByLabelText('Nome Completo').props.value).toBe('');
-		expect(screen.getByLabelText('Email').props.value).toBe('');
+		expect(screen.getByLabelText('E-mail').props.value).toBe('');
 		expect(screen.getByLabelText('Senha').props.value).toBe('');
-		expect(screen.getByLabelText('Confirme a senha').props.value).toBe('');
+		expect(screen.getByLabelText('Confirmar Senha').props.value).toBe('');
 		expect(screen.getByText('Criar conta')).toBeTruthy();
 	});
 	
@@ -43,7 +51,7 @@ describe('RegisterForm', () => {
 	it('deve exibir erro quando o email for inválido', async () => {
 		await render(<RegisterForm />);
 
-		await fireEvent.changeText(screen.getByLabelText('Email'), 'email-invalido');
+		await fireEvent.changeText(screen.getByLabelText('E-mail'), 'email-invalido');
 		await fireEvent.press(screen.getByText('Criar conta'));
 
 		expect(await screen.findByText('E-mail inválido.')).toBeTruthy();
@@ -64,7 +72,7 @@ describe('RegisterForm', () => {
 		await render(<RegisterForm />);
 	
 		await fireEvent.changeText(screen.getByLabelText('Senha'), '123456');
-		await fireEvent.changeText(screen.getByLabelText('Confirme a senha'), '1234567');
+		await fireEvent.changeText(screen.getByLabelText('Confirmar Senha'), '1234567');
 		await fireEvent.press(screen.getByText('Criar conta'));
 	
 		expect(await screen.findByText('As senhas precisam ser iguais.')).toBeTruthy();
@@ -77,9 +85,9 @@ describe('RegisterForm', () => {
 		const mockData = registerFixture();
 	
 		await fireEvent.changeText(screen.getByLabelText('Nome Completo'), mockData.full_name);
-		await fireEvent.changeText(screen.getByLabelText('Email'), mockData.email);
+		await fireEvent.changeText(screen.getByLabelText('E-mail'), mockData.email);
 		await fireEvent.changeText(screen.getByLabelText('Senha'), mockData.password);
-		await fireEvent.changeText(screen.getByLabelText('Confirme a senha'), mockData.confirmPassword);
+		await fireEvent.changeText(screen.getByLabelText('Confirmar Senha'), mockData.confirmPassword);
 		await fireEvent.press(screen.getByText('Criar conta'));
 	
 		expect(mockRegister).toHaveBeenLastCalledWith({
@@ -89,6 +97,15 @@ describe('RegisterForm', () => {
 			confirmPassword: mockData.confirmPassword
 		});
 	});
+
+	it('deve redirecionar para login ao clicar em "Entrar', async () => {
+			await render(<RegisterForm />);
+	
+			await fireEvent.press(screen.getByText('Entrar'));
+	
+			expect(mockPush).toHaveBeenCalledTimes(1);
+			expect(mockPush).toHaveBeenCalledWith('/login');
+		});
 
 	it ('deve exibir mensagem quando ocorrer erro no cadastro', async () => {
 		jest.mocked(useRegister).mockReturnValue({
