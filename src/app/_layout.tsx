@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { View } from 'react-native';
 import { SplashScreen, Stack } from 'expo-router';
 import { useFonts } from 'expo-font';
-import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
+import { PlusJakartaSans_400Regular, PlusJakartaSans_500Medium, PlusJakartaSans_600SemiBold, PlusJakartaSans_700Bold } from "@expo-google-fonts/plus-jakarta-sans";
 import { AuthProvider } from '@/providers/AuthProvider';
 import { AnimatedSplash } from '@/features/splash/components/AnimatedSplash';
 
@@ -12,10 +12,10 @@ export default function RootLayout() {
 	const [splashDone, setSplashDone] = useState(false);
 
 	const [fontsLoaded] = useFonts({
-		Inter_400Regular,
-		Inter_500Medium,
-		Inter_600SemiBold,
-		Inter_700Bold,
+		PlusJakartaSans_400Regular,
+		PlusJakartaSans_500Medium,
+		PlusJakartaSans_600SemiBold,
+		PlusJakartaSans_700Bold,
 	});
 
 	useEffect(() => {
@@ -30,7 +30,7 @@ export default function RootLayout() {
 		<AuthProvider>
 			<View style={{ flex: 1 }}>
 				<Stack screenOptions={{ headerShown: false }}/>
-				{!splashDone && (<AnimatedSplash onFinish={() => setSplashDone(true)}/>)}
+				{/*{!splashDone && (<AnimatedSplash onFinish={() => setSplashDone(true)}/>)}*/}
 			</View>
 		</AuthProvider>
 	);

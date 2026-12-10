@@ -2,7 +2,9 @@ import { ResetPasswordForm } from "@/features/auth/components/ResetPasswordForm"
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { supabase } from "@/services/supabase";
 import { AppText } from "@/shared/components/AppText";
-import { Button } from "@/shared/components/Button";
+import { FeedbackCard } from "@/shared/components/FeedbackMessage";
+import { ScreenContainer } from "@/shared/components/ScreenContainer";
+import { colors } from "@/theme";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
@@ -46,39 +48,61 @@ export default function ResetPassword() {
 		exchangeCode();
 	}, [code])
 
-	return (
-		<View>
-			{status === 'loading' ? (
-				<AppText variant="subtitle">
-					Validando link de recuperação...
-				</AppText>
-			) : status === 'success' ? (
-				isPasswordUpdated ? (
-					<>
-						<AppText variant="subtitle">
-							Senha redefinida com sucesso!
-						</AppText>
+	const renderContent = () => {
+		if (status === 'loading') {
+			return (
+				<FeedbackCard
+					variant="loading"
+					title="Validando link de recuperação"
+					description="Aguarde um instante enquanto verificamos seu acesso."
+				/>
+			)
+		}
 
-						<Button 
-							title="Voltar para o login"
-							onPress={handleBackToLogin}
-						/>
-					</>
-				) : (
-					<>
-						<AppText variant="subtitle">
-							Link validado! Agora você pode cadastrar uma nova senha.
-						</AppText>
-						<ResetPasswordForm 
-							onSuccess={() => setIsPasswordUpdated(true)}
-						/>
-					</>
-				)
-			) : status === 'error' ? (
-				<AppText variant="subtitle">
-					Link inválido ou expirado. Solicite uma nova recuperação.
+		if (status === 'error') {
+			return (
+				<FeedbackCard
+					variant="error"
+					title="Link inválido ou expirado"
+					description="Solicite uma nova recuperação de senha para continuar."
+					actionLabel="Voltar para o login"
+					onAction={handleBackToLogin}
+				/>
+			)
+		}
+
+		if (isPasswordUpdated) {
+			return (
+				<FeedbackCard
+					variant="success"
+					title="Senha redefinida com sucesso!"
+					description="Você já pode acessar sua conta com a nova senha."
+					actionLabel="Voltar para o login"
+					onAction={handleBackToLogin}
+				/>
+			)
+		}
+
+		return (
+			<View>
+				<AppText variant="heading">
+					Criar nova senha
 				</AppText>
-			) : null}
-		</View>
+
+				<FeedbackCard
+					variant="success"
+					title="Link validado"
+					description="Agora você pode cadastrar uma nova senha abaixo."
+				/>
+
+				<ResetPasswordForm onSuccess={() => setIsPasswordUpdated(true)} />
+			</View>
+		)
+	}
+
+	return (
+		<ScreenContainer scrollable avoidKeyboard>
+			<View >{renderContent()}</View>
+		</ScreenContainer>
 	)
 }

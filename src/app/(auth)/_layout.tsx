@@ -12,5 +12,7 @@ export default function AuthLayout() {
         return <Redirect href="/(app)" />
     }
 
-    return <Stack />
+    return (
+		<Stack screenOptions={{ headerShown: false }}/>
+	);
 }
