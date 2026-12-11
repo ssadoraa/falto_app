@@ -22,6 +22,12 @@ export const styles = StyleSheet.create({
 		lineHeight: typography.lineHeight.lg,
 	},
 
+	sectionTitle: {
+		fontFamily: typography.fontFamily.semiBold,
+		fontSize: typography.fontSize.xl,
+		lineHeight: typography.lineHeight.xl,
+	},
+
 	body: {
 		fontFamily: typography.fontFamily.regular,
 		fontSize: typography.fontSize.lg,

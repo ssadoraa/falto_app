@@ -6,7 +6,6 @@ import { AppText } from "@/shared/components/AppText";
 import { colors } from "@/theme";
 import { Input } from "@/shared/components/Input";
 import { Button } from "@/shared/components/Button";
-import { Ionicons } from "@expo/vector-icons";
 import { InviteCodeFormData, inviteCodeSchema } from "../schemas/inviteCodeSchema";
 
 type InviteCodeFormProps = {
@@ -38,29 +37,10 @@ export function InviteCodeForm({ onSuccess }: InviteCodeFormProps) {
 	};
 
 	return (
-		<View style={{ gap: 20, paddingVertical: 8 }}>
-			<View style={{ gap: 8 }}>
-				<View
-					style={{
-						backgroundColor: colors.primary,
-						borderRadius: 14,
-						padding: 8,
-						width: 40,
-						height: 40,
-						alignItems: "center",
-						justifyContent: "center",
-						marginBottom: 4,
-					}}
-				>
-					<Ionicons name="home-outline" size={22} color={colors.white} />
-				</View>
-
-				<AppText variant="title">Entre em um espaço</AppText>
-
-				<AppText variant="caption" color={colors.textSecondary}>
-					Digite o código de convite que alguém compartilhou com você para participar de um espaço.
-				</AppText>
-			</View>
+		<View style={{ gap: 8 }}>
+			<AppText variant="sectionTitle">
+				Entre em um espaço
+			</AppText>
 
 			<Controller
 				control={control}

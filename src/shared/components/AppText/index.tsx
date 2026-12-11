@@ -3,7 +3,7 @@ import { Text, TextProps } from 'react-native';
 import { colors } from '@/theme';
 import { styles } from './styles';
 interface AppTextProps extends TextProps {
-	variant?: 'heading' | 'title' | 'subtitle' | 'body' | 'caption' | 'small';
+	variant?: 'heading' | 'title' | 'subtitle' | 'sectionTitle' | 'body' | 'caption' | 'small';
 	color?: string;
 }
 
