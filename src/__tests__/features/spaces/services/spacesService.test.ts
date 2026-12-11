@@ -1,10 +1,11 @@
 import { supabase } from "@/services/supabase";
-import { createSpace, listSpaceMembers, listSpaces, updateSpace } from "@/features/spaces/services/spacesService";
+import { createSpace, joinSpace, listSpaceMembers, listSpaces, updateSpace } from "@/features/spaces/services/spacesService";
 import { spaceFixture, spaceMembersListFixture, spacesListFixture } from "@/__tests__/fixtures/spacesFixture";
 
 jest.mock("@/services/supabase", () => ({
 	supabase: {
-		from: jest.fn()
+		from: jest.fn(),
+		rpc: jest.fn()
 	}
 }));
 
@@ -187,5 +188,36 @@ describe("updateSpace", () => {
 
 		await expect(updateSpace(mockSpaceData.id, "Novo nome")).rejects.toThrow("Erro ao atualizar espaço.");
 		expect(mock.mockEq).toHaveBeenCalledWith("id", mockSpaceData.id);
+	});
+});
+
+describe("joinSpace", () => {
+	it("deve retornar o ID do espaço quando o código for válido", async () => {
+		const code = "ABC-1234";
+
+		jest.mocked(supabase.rpc).mockResolvedValue({
+			data: mockSpaceData.id,
+			error: null
+		} as any);
+
+		const result = await joinSpace(code);
+
+		expect(supabase.rpc).toHaveBeenCalledWith(
+			"join_space_by_invite_code",
+			{ p_invite_code: code }
+		);
+		expect(result).toEqual(mockSpaceData.id);
+	});
+
+	it("deve lançar erro quando o código de convite for inválido.", async () => {
+		const code = "ABC-134";
+		const error = new Error("O código é inválido.");
+
+		jest.mocked(supabase.rpc).mockResolvedValue({
+			data: null,
+			error: error
+		} as any);
+
+		await expect(joinSpace(code)).rejects.toThrow("O código é inválido.");
 	});
 });

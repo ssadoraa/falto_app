@@ -4,6 +4,8 @@ export function spaceFixture(overrides: Partial<Space> = {}): Space {
 	return {
 		id: "idteste123",
 		name: "Nome do Espaço de Teste",
+		created_by: "idUserTeste1234",
+		invite_code: "ABC-1234",
 		created_at: "2026-12-04T12:00:00.000Z",
 		...overrides
 	};
