@@ -1,5 +1,5 @@
 import React from "react";
-import { useAuth } from "@/features/auth/hooks/useAuth";
+import { useAuth } from "@/shared/hooks/useAuth";
 import { renderHook } from "@testing-library/react-native";
 import { AuthContext } from "@/providers/AuthProvider";
 import type { AuthContextData } from "@/features/auth/types/authTypes";

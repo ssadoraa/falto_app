@@ -47,6 +47,18 @@ export async function updateSpace(spaceId: string, newName: string) {
 	return data;
 };
 
+export async function isSpaceMember(spaceId: string, userId: string) {
+	const { data, error } = await supabase
+		.from('space_members')
+		.select()
+		.eq('space_id', spaceId)
+		.eq('user_id', userId)
+		.maybeSingle();
+
+	if (error) throw error
+	return data !== null;
+};
+
 export async function joinSpace(inviteCode: string) {
 	const { data, error } = await supabase
 		.rpc('join_space_by_invite_code', {
