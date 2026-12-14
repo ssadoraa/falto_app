@@ -1,5 +1,5 @@
 import { supabase } from "@/services/supabase";
-import { createSpace, joinSpace, listSpaceMembers, listSpaces, updateSpace } from "@/features/spaces/services/spacesService";
+import { createSpace, isSpaceMember, joinSpace, listSpaceMembers, listSpaces, updateSpace } from "@/features/spaces/services/spacesService";
 import { spaceFixture, spaceMembersListFixture, spacesListFixture } from "@/__tests__/fixtures/spacesFixture";
 
 jest.mock("@/services/supabase", () => ({
@@ -188,6 +188,76 @@ describe("updateSpace", () => {
 
 		await expect(updateSpace(mockSpaceData.id, "Novo nome")).rejects.toThrow("Erro ao atualizar espaço.");
 		expect(mock.mockEq).toHaveBeenCalledWith("id", mockSpaceData.id);
+	});
+});
+
+describe("isSpaceMember", () => {
+	const createQueryMock = (data: typeof mockSpaceData | null, error: Error | null = null) => {
+		const mockMaybeSingle = jest.fn().mockResolvedValue({
+			data,
+			error,
+		});
+
+		const mockEqUserId = jest.fn().mockReturnValue({
+			maybeSingle: mockMaybeSingle,
+		});
+
+		const mockEqSpaceId = jest.fn().mockReturnValue({
+			eq: mockEqUserId,
+		});
+
+		const mockSelect = jest.fn().mockReturnValue({
+			eq: mockEqSpaceId,
+		});
+
+		return { mockMaybeSingle, mockEqUserId, mockEqSpaceId, mockSelect };
+	};
+
+	it("deve retornar true quando o usuário pertence ao espaço", async () => {
+		const mock = createQueryMock(mockSpaceData);
+
+		jest.mocked(supabase.from).mockReturnValue({
+			select: mock.mockSelect,
+		} as any);
+
+		const result = await isSpaceMember(mockSpaceData.id,mockSpaceData.created_by);
+
+		expect(supabase.from).toHaveBeenCalledWith("space_members");
+		expect(mock.mockSelect).toHaveBeenCalled();
+		expect(mock.mockEqSpaceId).toHaveBeenCalledWith(
+			"space_id",
+			mockSpaceData.id
+		);
+		expect(mock.mockEqUserId).toHaveBeenCalledWith(
+			"user_id",
+			mockSpaceData.created_by
+		);
+		expect(result).toBe(true);
+	});
+
+	it("deve retornar false quando o usuário não pertence ao espaço", async () => {
+		const mock = createQueryMock(null);
+
+		jest.mocked(supabase.from).mockReturnValue({
+			select: mock.mockSelect,
+		} as any);
+
+		const result = await isSpaceMember(mockSpaceData.id, "44");
+
+		expect(result).toBe(false);
+	});
+
+	it("deve lançar um erro quando a consulta falhar", async () => {
+		const mockError = new Error("Erro ao verificar membro do espaço.");
+		const mock = createQueryMock(null, mockError);
+
+		jest.mocked(supabase.from).mockReturnValue({
+			select: mock.mockSelect,
+		} as any);
+
+		await expect(
+			isSpaceMember(mockSpaceData.id, mockSpaceData.created_by)
+		).rejects.toThrow("Erro ao verificar membro do espaço.");
 	});
 });
 

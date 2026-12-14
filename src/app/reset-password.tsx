@@ -1,5 +1,5 @@
 import { ResetPasswordForm } from "@/features/auth/components/ResetPasswordForm";
-import { useAuth } from "@/features/auth/hooks/useAuth";
+import { useAuth } from "@/shared/hooks/useAuth";
 import { supabase } from "@/services/supabase";
 import { AppText } from "@/shared/components/AppText";
 import { FeedbackCard } from "@/shared/components/FeedbackMessage";
