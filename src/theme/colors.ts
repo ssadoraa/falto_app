@@ -17,6 +17,7 @@ export const colors = {
 
 	white: '#FFFFFF',
 	black: '#000000',
+	black35: 'rgba(0, 0, 0, 0.35)',
 	transparent: 'transparent',
-    disabled: '#D6D6D0',
+	disabled: '#D6D6D0',
 } as const;
