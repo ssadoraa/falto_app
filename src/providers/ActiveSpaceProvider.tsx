@@ -1,9 +1,9 @@
-import { createContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useEffect, useState, type ReactNode } from "react";
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { useAuth } from "@/shared/hooks/useAuth";
 import { isSpaceMember } from "@/features/spaces/services/spacesService";
 
-type ActiveSpaceContextData = {
+export type ActiveSpaceContextData = {
 	activeSpaceId: string | null;
 	isLoading: boolean;
 	error: string | null;
@@ -23,24 +23,27 @@ export function ActiveSpaceProvider({ children }: ActiveSpaceProviderProps) {
 	const [error, setError] = useState<string | null>(null);
 	const { user, isLoading: isAuthLoading } = useAuth();
 
-	async function setActiveSpace(spaceId: string): Promise<void> {
-		if (!user) throw new Error("Usuário não autenticado.");
+	const setActiveSpace = useCallback(
+		async (spaceId: string): Promise<void> => {
+			if (!user) throw new Error("Usuário não autenticado.");
 
-		try {
+			try {
 			setError(null);
 
 			await AsyncStorage.setItem(`active_space_id_${user.id}`, spaceId);
 			setActiveSpaceId(spaceId);
-		} catch (err) {
+			} catch (err) {
 			const message =
-			err instanceof Error
+				err instanceof Error
 				? err.message
 				: "Não foi possível alterar o espaço ativo.";
 
 			setError(message);
 			throw err;
-		}
-	}
+			}
+		},
+		[user]
+	);
 	
 	async function clearActiveSpace(): Promise<void> {
 		if (!user) throw new Error("Usuário não autenticado.");
