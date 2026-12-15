@@ -14,11 +14,11 @@ export async function listSpaceMembers(spaceId: string) {
 		.eq('space_id', spaceId);
 
 	if (error) throw error;
-	return (data ?? []).map((item: any) => ({
+	return data.map((item: any) => ({
 		space_id: item.space_id,
 		user_id: item.user_id,
 		joined_at: item.joined_at,
-		profiles: Array.isArray(item.profiles) ? item.profiles[0] : item.profiles,
+		profiles: item.profiles,
 	}));
 };
 
