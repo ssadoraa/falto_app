@@ -41,6 +41,7 @@ describe("listSpaceMembers", () => {
 		expect(mock.mockSelect).toHaveBeenCalled();
 		expect(result).toEqual(mockSpaceMembersData);
 		expect(mock.mockEq).toHaveBeenCalledWith("space_id", mockSpaceData.id);
+		expect(mock.mockSelect).toHaveBeenCalledWith(expect.stringContaining("profiles!inner"));
 	});
 
 	it("deve lançar um erro quando não conseguir listar os membros", async () => {
