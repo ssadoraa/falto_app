@@ -23,16 +23,6 @@ export async function listSpaces() {
 	return data;
 };
 
-export async function listSpaceMembers(spaceId: string) {
-	const { data, error } = await supabase
-		.from('space_members')
-		.select()
-		.eq('space_id', spaceId);
-
-	if (error) throw error
-	return data;
-};
-
 export async function updateSpace(spaceId: string, newName: string) {
 	const { data, error } = await supabase
 		.from('spaces')
@@ -45,18 +35,6 @@ export async function updateSpace(spaceId: string, newName: string) {
 
 	if (error) throw error
 	return data;
-};
-
-export async function isSpaceMember(spaceId: string, userId: string) {
-	const { data, error } = await supabase
-		.from('space_members')
-		.select('space_id')
-		.eq('space_id', spaceId)
-		.eq('user_id', userId)
-		.maybeSingle();
-
-	if (error) throw error
-	return data !== null;
 };
 
 export async function joinSpace(inviteCode: string) {

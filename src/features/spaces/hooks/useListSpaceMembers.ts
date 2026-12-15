@@ -1,7 +1,6 @@
 import { useState } from "react";
-import type { SpaceMember } from "../types/spacesType";
-import { listSpaceMembers } from "../services/spacesService";
-
+import { listSpaceMembers } from "../services/spaceMembersService";
+import { type SpaceMember } from "../types/spaceMembers";
 
 export function useListSpaceMembers() {
 	const [isLoading, setIsLoading] = useState(false);

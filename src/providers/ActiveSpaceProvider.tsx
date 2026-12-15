@@ -1,7 +1,7 @@
 import { createContext, useCallback, useEffect, useState, type ReactNode } from "react";
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { useAuth } from "@/shared/hooks/useAuth";
-import { isSpaceMember } from "@/features/spaces/services/spacesService";
+import { isSpaceMember } from "@/features/spaces/services/spaceMembersService";
 
 export type ActiveSpaceContextData = {
 	activeSpaceId: string | null;

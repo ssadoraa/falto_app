@@ -1,9 +1,9 @@
-import { listSpaceMembers } from '@/features/spaces/services/spacesService';
 import { act, renderHook } from '@testing-library/react-native';
 import { spaceMembersListFixture } from '../../../fixtures/spacesFixture';
 import { useListSpaceMembers } from '@/features/spaces/hooks/useListSpaceMembers';
+import { listSpaceMembers } from '@/features/spaces/services/spaceMembersService';
 
-jest.mock('@/features/spaces/services/spacesService', () => ({
+jest.mock('@/features/spaces/services/spaceMembersService', () => ({
     listSpaceMembers: jest.fn(),
 }));
 

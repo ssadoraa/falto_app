@@ -1,12 +1,11 @@
-
 import { act, fireEvent, render, waitFor } from "@testing-library/react-native";
 import { Text } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ActiveSpaceProvider } from "@/providers/ActiveSpaceProvider";
 import { useAuth } from "@/shared/hooks/useAuth";
-import { isSpaceMember } from "@/features/spaces/services/spacesService";
 import { useActiveSpace } from "@/shared/hooks/useActiveSpace";
 import { useState } from "react";
+import { isSpaceMember } from "@/features/spaces/services/spaceMembersService";
 
 jest.mock("@react-native-async-storage/async-storage", () =>
 	require("@react-native-async-storage/async-storage/jest/async-storage-mock")
@@ -19,7 +18,7 @@ jest.mock("@/shared/hooks/useAuth", () => ({
 	useAuth: jest.fn(),
 }));
 
-jest.mock("@/features/spaces/services/spacesService", () => ({
+jest.mock("@/features/spaces/services/spaceMembersService", () => ({
 	isSpaceMember: jest.fn(),
 }));
 
