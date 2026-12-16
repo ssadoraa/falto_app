@@ -25,14 +25,17 @@ export function ScreenContainer({
 	contentContainerStyle,
 	statusBarStyle = 'dark-content',
 }: ScreenContainerProps) {
-	const containerPadding = noPadding ? 0 : 16;
+	const baseContentStyle: ViewStyle = {
+		paddingHorizontal: noPadding ? 0 : 16,
+		paddingTop: noPadding ? 0 : 24,
+	};
 
 	const content = scrollable ? (
 		<ScrollView
 			style={styles.flex}
 			contentContainerStyle={[
 				styles.scrollContent,
-				{ paddingHorizontal: containerPadding },
+				baseContentStyle,
 				contentContainerStyle,
 			]}
 			keyboardShouldPersistTaps="handled"
@@ -44,7 +47,7 @@ export function ScreenContainer({
 		<View
 			style={[
 				styles.flex,
-				{ paddingHorizontal: containerPadding },
+				baseContentStyle,
 				contentContainerStyle,
 			]}
 		>

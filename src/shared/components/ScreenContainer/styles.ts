@@ -11,8 +11,6 @@ export const styles = StyleSheet.create({
 
 	scrollContent: {
 		flexGrow: 1,
-		paddingHorizontal: 20,
-		paddingTop: 24,
 		paddingBottom: 28,
 	},
 });

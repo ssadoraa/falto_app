@@ -1,5 +1,5 @@
 import { supabase } from "@/services/supabase";
-import type { CreateSpaceDTO } from "../types/spacesType";
+import type { CreateSpaceDTO, SpaceWithMembersCount } from "../types/spacesType";
 
 export async function createSpace(space: CreateSpaceDTO) {
 	const { data, error } = await supabase
@@ -14,10 +14,13 @@ export async function createSpace(space: CreateSpaceDTO) {
 	return data;
 };
 
-export async function listSpaces() {
+export async function listSpaces(): Promise<SpaceWithMembersCount[]> {
 	const { data, error } = await supabase
 		.from('spaces')
-		.select();
+		.select(`
+			*,
+			space_members(count)
+		`);
 
 	if (error) throw error
 	return data;

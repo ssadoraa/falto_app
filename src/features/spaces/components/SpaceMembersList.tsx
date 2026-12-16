@@ -7,7 +7,11 @@ import { LoadingSpinner } from "@/shared/components/LoadingSpinner";
 import { MemberCard } from "@/shared/components/MemberCard";
 import { getNameInitials } from "../utils/getNameInitials";
 
-export function SpaceMembersList() {
+interface SpaceMembersListProps {
+	userId: string | undefined;
+}
+
+export function SpaceMembersList({ userId }: SpaceMembersListProps) {
 	const { spaceId } = useLocalSearchParams<{ spaceId: string }>();
 	const { spaceMembers, listMembers, isLoading, error } = useListSpaceMembers();
 
@@ -34,6 +38,7 @@ export function SpaceMembersList() {
 					<MemberCard
 						inicial={getNameInitials(item.profiles.full_name)}
 						name={item.profiles.full_name}
+						isSelected={item.user_id === userId}
 					/>
 				)}
 			/>

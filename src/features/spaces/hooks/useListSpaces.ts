@@ -1,11 +1,11 @@
 import { useState } from "react";
-import type { Space } from "../types/spacesType";
+import type { SpaceWithMembersCount } from "../types/spacesType";
 import { listSpaces } from "../services/spacesService";
 
 export function useListSpaces() {
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
-	const [spaces, setSpaces] = useState<Space[]>([]);
+	const [spaces, setSpaces] = useState<SpaceWithMembersCount[]>([]);
 
 	async function list(): Promise<boolean> {
 		setIsLoading(true);

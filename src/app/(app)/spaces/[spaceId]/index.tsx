@@ -3,6 +3,7 @@ import { useListSpaces } from "@/features/spaces/hooks/useListSpaces";
 import { AppText } from "@/shared/components/AppText";
 import { Button } from "@/shared/components/Button";
 import { ScreenContainer } from "@/shared/components/ScreenContainer";
+import { useAuth } from "@/shared/hooks/useAuth";
 import { colors } from "@/theme";
 import { useLocalSearchParams } from "expo-router";
 import { useEffect } from "react";
@@ -11,6 +12,7 @@ import { View } from "react-native";
 export default function SpaceHome() {
 	const { spaceId } = useLocalSearchParams<{ spaceId: string; }>();
 	const { spaces, list, isLoading, error } = useListSpaces();
+	const { user } = useAuth();
 
 	useEffect (() => {
 		list()
@@ -46,7 +48,7 @@ export default function SpaceHome() {
 				/>
 			</View>
 			
-			<SpaceMembersList />
+			<SpaceMembersList userId={user?.id} />
 		</ScreenContainer>
 	);
 }
