@@ -48,10 +48,10 @@ export default function Index() {
 
 	if (spaces.length === 1) {
 		if (activeSpaceId !== spaces[0].id) return <LoadingSpinner />;
-		return <Redirect href={`/spaces/${spaces[0].id}`} />;
+		return <Redirect href="/spaces/lists" />;
 	}
 
-	if (activeSpace) return <Redirect href={`/spaces/${activeSpace.id}`} />;
+	if (activeSpace) return <Redirect href="/spaces/lists" />;
 
 	return <Redirect href="/spaces/select" />;
 }

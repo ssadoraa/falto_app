@@ -50,4 +50,18 @@ export const styles = StyleSheet.create({
 	pressed: {
 		opacity: 0.8,
 	},
+
+	buttonDefault: {
+		minHeight: 48,
+		paddingHorizontal: 20,
+		borderRadius: 12,
+	},
+	buttonSmall: {
+		minHeight: 34,
+		paddingHorizontal: 12,
+		borderRadius: 8,
+	},
+	textSmall: {
+		fontSize: 13,
+	}
 });
